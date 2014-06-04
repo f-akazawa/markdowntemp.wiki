@@ -27,7 +27,8 @@ Argo User's Manual　Version2.31(2011年6月14日版）からVersion3.1（FIX日
 ```c
 logintimeout(5);  
 conn=database('argo2012','argo','argo','oracle.jdbc.driver.OracleDriver','jdbc:oracle:thin:@192.168.16.201:1521:');
-ex1=exec(conn,['select obs_mode from float_info,sensor_axis_info where sensor_axis_info.argo_id=float_info.argo_id and wmo_no='''wmo '''' ' and axis_no=1and param_id=1']);  
+ex1=exec(conn,['select obs_mode from float_info,sensor_axis_info where sensor_axis_info.argo_id=float_info.argo_id  
+and wmo_no='''wmo '''' ' and axis_no=1and param_id=1']);  
 curs1=fetch(ex1);
 close(conn);
 ver_sam_sc=curs1.Data;
