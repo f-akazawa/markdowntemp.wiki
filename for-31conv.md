@@ -39,8 +39,9 @@ ver_sam_sc=curs1.Data;
 + エラーチェックの導入  
     Manual2.31ではFIRMWARE_VERSIONがあるが、JAMSTECが現在持っているProfileには存在しない等
 
-ライセンス(一応(´・ω・｀)
+ライセンス
 ----------
+ 一応...  
 Copyright &copy; 2014 JAMSTEC  
 Licensed under the [Apache License, Version 2.0][Apache]  
 Distributed under the [MIT License][mit].  
