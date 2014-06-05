@@ -1,28 +1,42 @@
+レビュー内容(2014.06.05-06)  
+ オリジナルファイル読み込み＞中島さん作コードで削除変数を除き、一時ファイルに書き出し  
+ matlab netCDF機能の関数を使って不要なattributeの削除とリネーム、変数の追加。
+
++ 新規追加となる変数の追加方法はこれでよいのか？（１２７行目以降
++ グローバルアトリビュートの値もDBから取得するのか？
+
+------
+
 NetCDF Profile 3.1コンバートツール
 ======================
 ARGOS通信フロートのDファイル（netCDF Profile2.3)を  
 Argo User's Manual　Version2.31(2011年6月14日版）からVersion3.1（FIX日未定）へ変換するツール
 
  Matlab（R2014a）にて作成
+
+
  
 使い方
 ------
 ### Matlabコマンドウインドウ上で ###
-    >>31conv  
+    >>tooltest  
  _現在は入出力ファイルともにスクリプトに記述している_
- 
-パラメータの解説
+ _今後スクリプトのファイル名を31convに変更_
+
+パラメータの解説(予定）
 ----------------
 今後パラメータを渡して大量に変換できるようにする。
  
-    >>31conv(param1)
+    >>tooltest(param1)
  
 +   `param1` :
     入力ファイル名、もしくはディレクトリ名を指定する
  
 今後の予定(未実装な機能）
 --------
-+ データベースからの読み取り（教えてもらったコード）
++ データベースからの読み取り（教えてもらったコード）  
+ Linuxサーバー上では動いたので後はデータを書き込む部分の実装。  
+wmo付近の「’」連打は「’」を認識させるためのテクニックとのこと
 
 ```c
 logintimeout(5);  
@@ -36,17 +50,15 @@ ver_sam_sc=curs1.Data;
 
 + 入出力ファイルの固定化をやめる  
     入力ファイルの自動判定もできると良い（Dファイル、Rファイルとあるため、本ツールはDファイルのみ対象）
+
 + エラーチェックの導入  
     Manual2.31ではFIRMWARE_VERSIONがあるが、JAMSTECが現在持っているProfileには存在しない等
++ その他思いついたら書く
 
 ライセンス
 ----------
  一応...  
 Copyright &copy; 2014 JAMSTEC  
-Licensed under the [Apache License, Version 2.0][Apache]  
 Distributed under the [MIT License][mit].  
-Dual licensed under the [MIT license][MIT] and [GPL license][GPL].  
  
-[Apache]: http://www.apache.org/licenses/LICENSE-2.0
 [MIT]: http://www.opensource.org/licenses/mit-license.php
-[GPL]: http://www.gnu.org/licenses/gpl.html
